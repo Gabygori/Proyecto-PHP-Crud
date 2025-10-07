@@ -9,8 +9,8 @@
       <div class="modal-body">
         <form action="guarda.php" method="POST" enctype="multipart/form-data">
             <div class="mb-3">
-                <label for="Nombre" class="form-label">Nombre:</label>
-                <input type="text" class="form-control" id="Nombre" name="Nombre" required>
+                <label for="nombre" class="form-label">Nombre:</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" required>
             </div>
             <div class="mb-3">
                 <label for="descripcion" class="form-label">Descripcion:</label>
@@ -27,7 +27,7 @@
             </div>
             <div class="mb-3">
                 <label for="poster" class="form-label">Poster:</label>
-                <input class="form-control" type="file" id="poster" name="poster" accept="image/jpeg" required>
+                <input class="form-control" type="file" id="poster" name="poster" accept="image/jpeg">
             </div>
             <div class="">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>

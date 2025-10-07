@@ -1,7 +1,9 @@
 <?php
 require '../config/database.php';
-?>
 
+$sqlPeliculas = "SELECT p.id, p.nombre, p.descripcion, g.nombre AS genero, p.fecha_alta FROM pelicula AS p INNER JOIN genero AS g ON p.id_genero = g.id";
+$peliculas = $conn->query($sqlPeliculas);
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -35,7 +37,20 @@ require '../config/database.php';
             </tr>
         </thead>
         <tbody>
-            <!-- More rows as needed -->
+                <?php while($row_pelicula = $peliculas->fetch_assoc()){ ?>
+                    <tr>
+                        <td> <?php echo $row_pelicula['id']; ?></td>
+                        <td> <?php echo $row_pelicula['nombre']; ?></td>
+                        <td> <?php echo $row_pelicula['descripcion']; ?></td>
+                        <td> <?php echo $row_pelicula['genero']; ?></td>
+                        <td></td>
+                        <td>
+                            <a href="#" class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i> Editar</a>
+
+                            <a href="#" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i> Eliminar</a>
+                        </td>
+                    </tr>
+                <?php } ?>
         </tbody>
     </table>
 
